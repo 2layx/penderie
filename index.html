@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover : l'appli utilise tout l'écran de l'iPhone, encoche comprise -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Penderie</title>
+  <meta name="description" content="Mon placard, mes tenues et ma wishlist.">
+  <meta name="theme-color" content="#17131C">
+
+  <!-- Réglages spécifiques à l'iPhone (écran d'accueil) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Penderie">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">Penderie</span>
+    <button class="icon-btn" data-action="sauvegarde" aria-label="Sauvegarde : exporter ou importer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- ============ ONGLET 1 : PLACARD ============ -->
+    <section id="vue-placard" class="vue" data-vue="placard">
+      <article class="jour" id="tenue-du-jour" aria-live="polite"></article>
+
+      <div class="section-head">
+        <h1>Mon placard</h1>
+        <span class="compteur" id="compteur-placard"></span>
+      </div>
+
+      <div class="filtres" id="filtres-categorie" role="group" aria-label="Filtrer par catégorie"></div>
+      <div class="filtres filtres-couleur" id="filtres-couleur" role="group" aria-label="Filtrer par couleur"></div>
+
+      <div class="grille" id="grille-placard"></div>
+
+      <button class="fab" data-action="ajouter-vetement">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Ajouter un vêtement
+      </button>
+    </section>
+
+    <!-- ============ ONGLET 2 : TENUES ============ -->
+    <section id="vue-tenues" class="vue" data-vue="tenues" hidden>
+      <div class="section-head">
+        <h1>Mes tenues</h1>
+        <span class="compteur" id="compteur-tenues"></span>
+      </div>
+      <div class="filtres" id="filtres-tenues" role="group" aria-label="Filtrer par statut"></div>
+      <div class="liste-tenues" id="liste-tenues"></div>
+
+      <button class="fab" data-action="ajouter-tenue">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Créer une tenue
+      </button>
+    </section>
+
+    <!-- ============ ONGLET 3 : WISHLIST ============ -->
+    <section id="vue-wishlist" class="vue" data-vue="wishlist" hidden>
+      <div class="section-head">
+        <h1>Mes envies</h1>
+        <span class="compteur" id="compteur-wishlist"></span>
+      </div>
+      <div class="liste-envies" id="liste-envies"></div>
+
+      <button class="fab" data-action="ajouter-envie">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Ajouter une envie
+      </button>
+    </section>
+  </main>
+
+  <!-- Barre d'onglets en bas -->
+  <nav class="tabbar" aria-label="Navigation principale">
+    <button class="tab" data-tab="placard" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5a1.75 1.75 0 1 1 1.75-1.75c0 1-1.75 1.4-1.75 2.6v.9L3.5 15a1 1 0 0 0 .6 1.8h15.8a1 1 0 0 0 .6-1.8L12 8.25"/></svg>
+      <span>Placard</span>
+    </button>
+    <button class="tab" data-tab="tenues">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 5 5 3 9l3 1.5V21h12V10.5L21 9l-2-4-4-2a3 3 0 0 1-6 0Z"/></svg>
+      <span>Tenues</span>
+    </button>
+    <button class="tab" data-tab="wishlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>
+      <span>Wishlist</span>
+    </button>
+  </nav>
+
+  <!-- Panneau qui monte du bas (formulaires) -->
+  <div class="sheet-fond" id="sheet-fond" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-titre" hidden>
+    <div class="sheet-poignee" aria-hidden="true"></div>
+    <div class="sheet-tete">
+      <h2 id="sheet-titre"></h2>
+      <button class="icon-btn" data-action="fermer-sheet" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-corps" id="sheet-corps"></div>
+    <div class="sheet-pied" id="sheet-pied"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
